@@ -24,16 +24,27 @@ while (voting)
     //Ta en input för ett av partierna
     string input = Console.ReadLine();
     int inputint;
+    int votecount = 1;
+
     while ((!int.TryParse(input, out inputint)||inputint>partier.Count||inputint<=0)&&input!="q")
     {
+        //Skriv "X*Y" för att lägga Y röster på parti X
+        if (input.Contains('*'))
+        {
+            if (int.TryParse(input.Split('*')[0], out inputint)&&int.TryParse(input.Split('*')[1], out votecount)&&votecount>0&&inputint>0&&inputint<=partier.Count)
+            {
+                break;
+            }
+        }
         input = Console.ReadLine();
     }
 
+    //Avsluta om "q" skrivs
     if (input!="q")
     {    
-        if (!partivotes.TryAdd(partier[inputint-1], 1))
+        if (!partivotes.TryAdd(partier[inputint-1], votecount))
         {
-            partivotes[partier[inputint-1]]+=1;
+            partivotes[partier[inputint-1]]+=votecount;
         }
     }
     else
@@ -43,20 +54,18 @@ while (voting)
 
     Console.Clear();
 
-    foreach(KeyValuePair<string, int> parti in partivotes)
-    {
-        Console.WriteLine($"Parti: {parti.Key}. Votes: {parti.Value}");
-    }
-
 }
+
+//Spara resultatet i textfil
 if (partivotes.Count!=0)
 {
     List<string> ToWrite = [];
     foreach(KeyValuePair<string, int> parti in partivotes)
     {
         ToWrite.Add($"Parti: {parti.Key}. Votes: {parti.Value}");
+        Console.WriteLine($"Parti: {parti.Key}. Votes: {parti.Value}");
     }
     File.WriteAllLines("resultat.txt", ToWrite);
     
-    
+    Console.ReadLine();
 }
