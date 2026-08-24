@@ -45,6 +45,7 @@ while (voting)
             partivotes[partier[inputint-1]]+=votecount;
         }
     }
+    //Custom partier
     else if (input=="0")
     {
         Console.WriteLine("Choose party name: ");
@@ -90,5 +91,3 @@ if (partivotes.Count!=0)
     
     Console.ReadLine();
 }
-
-Console.ReadLine();

@@ -6,6 +6,10 @@
     <RootNamespace>Election_Machine</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- <Nullable>enable</Nullable> -->
+    
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="*.txt" CopyToOutputDirectory="Always"/>
+  </ItemGroup>
 
 </Project>
